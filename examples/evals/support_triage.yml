@@ -1,0 +1,25 @@
+# Minimal dbt-eval-shape suite used to demonstrate the
+# `prompt-freshness mark-evaluated --suite` integration.
+#
+# In a real project this would have full assertions per dbt-eval's spec
+# (see github.com/uppulaharshith2-rgb/dbt-eval). prompt-freshness only needs
+# to know which prompt(s) this suite covers and which model alias it ran
+# against, so we only show the headers here.
+
+name: support_triage
+description: Classify incoming support messages into {refund, bug, feature}.
+prompt: ../prompts/support_triage.md
+model: claude-sonnet-4-6
+
+cases:
+  - id: refund_request
+    input: "I want my money back for the subscription I bought yesterday."
+    category: refund
+    confidence: 0.92
+    rationale: "User asks for money back on a subscription bought yesterday."
+
+  - id: bug_report
+    input: "Login page throws 500 error when I click submit."
+    category: bug
+    confidence: 0.88
+    rationale: "Customer reports login submit returns server error."

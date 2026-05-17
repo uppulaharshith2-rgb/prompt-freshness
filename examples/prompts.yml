@@ -1,0 +1,28 @@
+# prompts.yml -- prompt-freshness manifest for the worked example.
+#
+# Three entries demonstrating the v0 features:
+#   1. support_triage: explicit per-prompt thresholds.
+#   2. extract_invoice: tighter per-prompt thresholds + smaller model.
+#   3. prompts/*.md: glob fallback for any future prompt added to the dir.
+#
+# Per the manifest loader, the explicit entries above the glob win on conflict.
+
+defaults:
+  warn_after: 30d
+  error_after: 90d
+
+prompts:
+  - path: prompts/support_triage.md
+    model: claude-sonnet-4-6
+    warn_after: 14d
+    error_after: 30d
+
+  - path: prompts/extract_invoice.md
+    model: claude-haiku-4-5
+    warn_after: 7d
+    error_after: 21d
+
+  - path: prompts/*.md
+    model: claude-sonnet-4-6
+    warn_after: 30d
+    error_after: 60d

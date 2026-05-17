@@ -1,0 +1,59 @@
+# Weekly prompt-freshness check.
+#
+# Runs Monday 09:00 UTC. When `prompt-freshness check` finds a stale prompt,
+# the helper opens (or updates) a GitHub issue with the markdown report.
+#
+# Copy this file to `.github/workflows/prompt-freshness.yml` in your repo,
+# and adjust `working-directory` to wherever your prompts.yml lives.
+
+name: prompt-freshness
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "examples/prompts/**"
+      - "examples/prompts.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install prompt-freshness
+        run: pip install prompt-freshness
+
+      - name: Check freshness
+        id: check
+        continue-on-error: true
+        run: prompt-freshness check . --markdown report.md
+
+      - name: Open / update tracking issue on stale
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m prompt_freshness.github_action \
+            --report report.md \
+            --check-exit-code "${{ steps.check.outcome }}" \
+            --repo "$GITHUB_REPOSITORY"
+
+      - name: Fail job if stale
+        if: steps.check.outcome == 'failure'
+        run: exit 1

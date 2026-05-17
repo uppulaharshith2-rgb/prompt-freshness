@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-freshness"
+version = "0.1.0"
+description = "dbt source freshness for prompt templates. Per-(prompt, model) staleness — re-eval only counts against the current model alias."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Harshith Uppula", email = "uppula.harshith2@gmail.com" }]
+keywords = ["llm", "prompts", "freshness", "dbt", "governance", "anthropic", "claude"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "pyyaml>=6.0",
+    "click>=8.0",
+]
+
+[project.optional-dependencies]
+rich = ["rich>=13.0"]
+dev = ["pytest>=7.0", "rich>=13.0"]
+
+[project.scripts]
+prompt-freshness = "prompt_freshness.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/uppulaharshith2-rgb/prompt-freshness"
+Issues = "https://github.com/uppulaharshith2-rgb/prompt-freshness/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
