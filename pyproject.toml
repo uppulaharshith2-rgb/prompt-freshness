@@ -36,6 +36,7 @@ prompt-freshness = "prompt_freshness.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/uppulaharshith2-rgb/prompt-freshness"
+Repository = "https://github.com/uppulaharshith2-rgb/prompt-freshness"
 Issues = "https://github.com/uppulaharshith2-rgb/prompt-freshness/issues"
 
 [tool.setuptools.packages.find]
